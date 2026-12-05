@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Local Python environment
+.venv/
+
+# Generated Python files
+__pycache__/
+*.pyc
+
+# Local SQLite databases and temporary files
+data/*.db
+data/*.db-*
+data/*.sqlite
+data/*.sqlite-*
+data/*.sqlite3
+data/*.sqlite3-*
