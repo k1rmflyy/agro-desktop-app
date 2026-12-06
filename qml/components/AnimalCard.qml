@@ -4,11 +4,12 @@ Rectangle {
     id: card
     property string animalName: "Без клички"
     property string animalNumber: "Не указан"
-    property string breed: "Не указана"
-    property string animalWeight: "Не указан"
-    property string status: "Неизвестно"
+    property string species: "Не указан"
+    property string sex: "Не указан"
+    property string birthDate: "Не указана"
+    property string status: "active"
     width: 340
-    height: 170
+    height: 190
     radius: 12
     color: "white"
     border.color: "lightgray"
@@ -20,6 +21,7 @@ Rectangle {
         Row {
             width: parent.width
             spacing: 10
+
             Text {
                 width: parent.width - 110
                 text: card.animalName
@@ -28,27 +30,38 @@ Rectangle {
                 color: "gray"
                 elide: Text.ElideRight
             }
+
             StatusBadge {
                 status: card.status
             }
         }
+
         Text {
-            text: "Уникальный номер: " + card.animalNumber
+            text: "Бирочный номер: " + card.animalNumber
             font.pixelSize: 12
             color: "gray"
         }
+
         Rectangle {
             width: parent.width
             height: 1
             color: "gray"
         }
+
         Text {
-            text: "Порода: " + card.breed
+            text: "Вид: " + card.species
             font.pixelSize: 14
             color: "gray"
         }
+
         Text {
-            text: "Вес: " + card.animalWeight
+            text: "Пол: " + (card.sex === "female" ? "Самка" : "Самец")
+            font.pixelSize: 14
+            color: "gray"
+        }
+
+        Text {
+            text: "Дата рождения: " + card.birthDate
             font.pixelSize: 14
             color: "gray"
         }

@@ -1,35 +1,38 @@
 import QtQuick
-
 Rectangle {
     id: badge
-    property string status: "Неизвестно"
+    property string status: "active"
     width: statusText.implicitWidth + 24
     height: 30
     radius: 15
     color: {
-        if (status === "Здоров")
+        if (status === "active")
             return "lightgreen"
-        else if (status === "Наблюдение")
-            return "gold"
-        else if (status === "Болен")
-            return "lightcoral"
+        else if (status === "archived")
+            return "lightgray"
         else
-            return "gray"}
-
+            return "gray"
+    }
     Text {
         id: statusText
         anchors.centerIn: parent
-        text: badge.status
+        text: {
+            if (badge.status === "active")
+                return "Активно"
+            else if (badge.status === "archived")
+                return "В архиве"
+            else
+                return "Неизвестно"
+        }
         font.pixelSize: 13
         font.bold: true
         color: {
-            if (badge.status === "Здоров")
+            if (badge.status === "active")
                 return "darkgreen"
-            else if (badge.status === "Наблюдение")
-                return "darkgoldenrod"
-            else if (badge.status === "Болен")
-                return "darkred"
+            else if (badge.status === "archived")
+                return "darkgray"
             else
-                return "#374151"}
+                return "white"
+        }
     }
 }
