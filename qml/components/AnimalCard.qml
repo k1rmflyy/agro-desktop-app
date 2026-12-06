@@ -1,29 +1,39 @@
+
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
 
 Rectangle {
     id: card
+
     property string animalName: "Без клички"
     property string animalNumber: "Не указан"
     property string species: "Не указан"
     property string sex: "Не указан"
     property string birthDate: "Не указана"
     property string status: "active"
+
+    signal editRequested()
+    signal deleteRequested()
+
     width: 340
-    height: 190
+    height: 230
     radius: 12
     color: "white"
     border.color: "lightgray"
     border.width: 1
-    Column {
+
+    ColumnLayout {
         anchors.fill: parent
         anchors.margins: 15
         spacing: 10
-        Row {
-            width: parent.width
+
+        RowLayout {
+            Layout.fillWidth: true
             spacing: 10
 
             Text {
-                width: parent.width - 110
+                Layout.fillWidth: true
                 text: card.animalName
                 font.pixelSize: 18
                 font.bold: true
@@ -43,9 +53,9 @@ Rectangle {
         }
 
         Rectangle {
-            width: parent.width
+            Layout.fillWidth: true
             height: 1
-            color: "gray"
+            color: "lightgray"
         }
 
         Text {
@@ -64,6 +74,27 @@ Rectangle {
             text: "Дата рождения: " + card.birthDate
             font.pixelSize: 14
             color: "gray"
+        }
+
+        Item {
+            Layout.fillHeight: true
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+
+            Button {
+                Layout.fillWidth: true
+                text: "Изменить"
+                onClicked: card.editRequested()
+            }
+
+            Button {
+                Layout.fillWidth: true
+                text: "Удалить"
+                onClicked: card.deleteRequested()
+            }
         }
     }
 }
