@@ -50,9 +50,15 @@ ApplicationWindow {
                 }
 
                 NavigationButton {
-                    text: "Аналитика"
+                    text: "Надои молока"
                     active: window.currentPage === 2
                     onClicked: window.currentPage = 2
+                }
+
+                NavigationButton {
+                    text: "Аналитика"
+                    active: window.currentPage === 3
+                    onClicked: window.currentPage = 3
                 }
 
                 Item {
@@ -75,6 +81,7 @@ ApplicationWindow {
 
             AnimalsPage {}
             VeterinaryPage {}
+            MilkPage {}
             AnalyticsPage {}
         }
     }
