@@ -1,23 +1,81 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "pages"
+import "components"
 
 ApplicationWindow {
+    id: window
     visible: true
     width: 1200
     height: 750
+    minimumWidth: 900
+    minimumHeight: 600
     title: "AgroFarm"
+    property int currentPage: 0
+    color: "white"
 
-    Rectangle {
+    RowLayout {
         anchors.fill: parent
-        color: "#f4f6f8"
+        spacing: 0
 
-        Text {
-            anchors.centerIn: parent
-            text: "AgroFarm"
-            font.pixelSize: 32
-            font.bold: true
-            color: "#263238"
+        Rectangle {
+            Layout.preferredWidth: 230
+            Layout.fillHeight: true
+            color: "lightgray"
+
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 16
+                spacing: 12
+
+                Text {
+                    text: "AgroFarm"
+                    font.pixelSize: 26
+                    font.bold: true
+                    color: "darkgreen"
+                    Layout.bottomMargin: 20
+                }
+
+                NavigationButton {
+                    text: "Животные"
+                    active: window.currentPage === 0
+                    onClicked: window.currentPage = 0
+                }
+
+                NavigationButton {
+                    text: "Ветеринария"
+                    active: window.currentPage === 1
+                    onClicked: window.currentPage = 1
+                }
+
+                NavigationButton {
+                    text: "Аналитика"
+                    active: window.currentPage === 2
+                    onClicked: window.currentPage = 2
+                }
+
+                Item {
+                    Layout.fillHeight: true
+                }
+
+                Text {
+                    text: "Система учёта фермы"
+                    color: "gray"
+                    font.pixelSize: 12
+                    Layout.alignment: Qt.AlignHCenter
+                }
+            }
+        }
+
+        StackLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            currentIndex: window.currentPage
+
+            AnimalsPage {}
+            VeterinaryPage {}
+            AnalyticsPage {}
         }
     }
 }
