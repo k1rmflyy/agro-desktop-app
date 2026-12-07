@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "../components"
 
 Rectangle {
     id: page
@@ -180,9 +181,12 @@ Rectangle {
         modal: true
         anchors.centerIn: parent
         width: 380
-        standardButtons: Dialog.Save | Dialog.Cancel
+        footer: FormButtons {
+            onSaveRequested: addMilkDialog.saveForm()
+            onCancelRequested: addMilkDialog.reject()
+        }
 
-        onAccepted: {
+        function saveForm() {
             let form = {
                 animal_id: animalBox.currentValue,
                 record_date: addDateField.text,
@@ -192,6 +196,7 @@ Rectangle {
             let result = farm.addMilk(form)
 
             if (result.ok) {
+                addMilkDialog.close()
                 addDateField.text = ""
                 addLitersField.text = ""
             }
@@ -221,9 +226,12 @@ Rectangle {
         modal: true
         anchors.centerIn: parent
         width: 380
-        standardButtons: Dialog.Save | Dialog.Cancel
+        footer: FormButtons {
+            onSaveRequested: editMilkDialog.saveForm()
+            onCancelRequested: editMilkDialog.reject()
+        }
 
-        onAccepted: {
+        function saveForm() {
             if (page.selectedRecord === null)
                 return
 
@@ -236,6 +244,7 @@ Rectangle {
             let result = farm.updateMilk(page.selectedRecord.id, form)
 
             if (result.ok) {
+                editMilkDialog.close()
                 page.selectedRecord = null
             }
         }

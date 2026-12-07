@@ -51,11 +51,11 @@ with tempfile.TemporaryDirectory() as directory:
     root.setProperty('currentPage', 2)
     events()
     qml(pages[2], 'addMilkDialog.open(); addDateField.text = "2026-12-07"; '
-                 'addLitersField.text = "12,5"; addMilkDialog.accept()')
+                 'addLitersField.text = "12,5"; addMilkDialog.footer.saveRequested()')
     root.setProperty('currentPage', 1)
     events()
     qml(pages[1], 'addProcedureDialog.open(); addDateField.text = "2026-12-07"; '
-                 'addTitleField.text = "Осмотр"; addProcedureDialog.accept()')
+                 'addTitleField.text = "Осмотр"; addProcedureDialog.footer.saveRequested()')
     events()
     assert len(value(pages[2], 'milkRecords')) == 1
     assert len(value(pages[1], 'procedures')) == 1
@@ -71,6 +71,20 @@ with tempfile.TemporaryDirectory() as directory:
     assert len(errors) == 1, f'Одновременно открыто окон ошибок: {len(errors)}'
     for dialog in errors:
         dialog.close()
+    qml(pages[0], 'addAnimalDialog.open(); tagField.text = "TEST-1"; '
+                 'dateField.text = "2022-01-01"; addAnimalDialog.footer.saveRequested()')
+    events()
+    dialogs = [obj for obj in root.findChildren(QObject) if obj.inherits('QQuickPopup')]
+    invalid_form = next(obj for obj in dialogs if obj.property('title') == 'Добавление животного')
+    assert invalid_form.property('visible'), 'Форма закрылась при ошибке сохранения'
+    for dialog in dialogs:
+        dialog.close()
+    qml(pages[0], 'page.openEditDialog(page.animals[0]); '
+                 'editStatusField.currentIndex = 1; editAnimalDialog.footer.saveRequested()')
+    events()
+    assert farm.service.animal(animal_id)['status'] == 'archived'
+    assert len(farm.service.list_milk(animal_id)) == 1
+    assert len(farm.service.list_procedures(animal_id)) == 1
     root.close()
     engine.deleteLater()
     events()
