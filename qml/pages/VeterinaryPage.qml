@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "../components"
 
 Rectangle {
     id: page
@@ -192,9 +193,12 @@ Rectangle {
         modal: true
         anchors.centerIn: parent
         width: 400
-        standardButtons: Dialog.Save | Dialog.Cancel
+        footer: FormButtons {
+            onSaveRequested: addProcedureDialog.saveForm()
+            onCancelRequested: addProcedureDialog.reject()
+        }
 
-        onAccepted: {
+        function saveForm() {
             let form = {
                 animal_id: animalBox.currentValue,
                 procedure_date: addDateField.text,
@@ -205,6 +209,7 @@ Rectangle {
             let result = farm.addProcedure(form)
 
             if (result.ok) {
+                addProcedureDialog.close()
                 addDateField.text = ""
                 addTitleField.text = ""
                 addNotesField.text = ""
@@ -241,9 +246,12 @@ Rectangle {
         modal: true
         anchors.centerIn: parent
         width: 400
-        standardButtons: Dialog.Save | Dialog.Cancel
+        footer: FormButtons {
+            onSaveRequested: editProcedureDialog.saveForm()
+            onCancelRequested: editProcedureDialog.reject()
+        }
 
-        onAccepted: {
+        function saveForm() {
             if (page.selectedProcedure === null)
                 return
 
@@ -259,6 +267,7 @@ Rectangle {
             )
 
             if (result.ok) {
+                editProcedureDialog.close()
                 page.selectedProcedure = null
             }
         }

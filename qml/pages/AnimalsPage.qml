@@ -28,6 +28,7 @@ Rectangle {
         editSexField.currentIndex =
                 editSexField.model.findIndex(item => item.value === animal.sex)
         editDateField.text = animal.birth_date
+        editStatusField.currentIndex = animal.status === "archived" ? 1 : 0
 
         editAnimalDialog.open()
     }
@@ -147,9 +148,12 @@ Rectangle {
         modal: true
         anchors.centerIn: parent
         width: 400
-        standardButtons: Dialog.Save | Dialog.Cancel
+        footer: FormButtons {
+            onSaveRequested: addAnimalDialog.saveForm()
+            onCancelRequested: addAnimalDialog.reject()
+        }
 
-        onAccepted: {
+        function saveForm() {
             let form = {
                 tag_number: tagField.text,
                 name: nameField.text,
@@ -162,6 +166,7 @@ Rectangle {
             let result = farm.addAnimal(form)
 
             if (result.ok) {
+                addAnimalDialog.close()
                 tagField.text = ""
                 nameField.text = ""
                 dateField.text = ""
@@ -220,9 +225,12 @@ Rectangle {
         modal: true
         anchors.centerIn: parent
         width: 400
-        standardButtons: Dialog.Save | Dialog.Cancel
+        footer: FormButtons {
+            onSaveRequested: editAnimalDialog.saveForm()
+            onCancelRequested: editAnimalDialog.reject()
+        }
 
-        onAccepted: {
+        function saveForm() {
             if (page.selectedAnimal === null)
                 return
 
@@ -232,12 +240,13 @@ Rectangle {
                 species: editSpeciesField.currentValue,
                 sex: editSexField.currentValue,
                 birth_date: editDateField.text,
-                status: page.selectedAnimal.status
+                status: editStatusField.currentValue
             }
 
             let result = farm.updateAnimal(page.selectedAnimal.id, form)
 
             if (result.ok) {
+                editAnimalDialog.close()
                 page.selectedAnimal = null
             }
         }
@@ -284,6 +293,17 @@ Rectangle {
                 id: editDateField
                 Layout.fillWidth: true
                 placeholderText: "Дата рождения (ГГГГ-ММ-ДД)"
+            }
+
+            ComboBox {
+                id: editStatusField
+                Layout.fillWidth: true
+                model: [
+                    {text: "На учёте", value: "active"},
+                    {text: "В архиве", value: "archived"}
+                ]
+                textRole: "text"
+                valueRole: "value"
             }
         }
     }
