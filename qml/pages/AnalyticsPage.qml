@@ -29,6 +29,8 @@ Rectangle {
         }
 
         function onErrorOccurred(message) {
+            if (!page.visible)
+                return
             errorDialog.text = message
             errorDialog.open()
         }

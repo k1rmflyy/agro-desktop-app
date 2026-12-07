@@ -1,0 +1,3 @@
+# Основные модули PySide6: QtQuick, QML, Controls и QtCore.
+# WebEngine и другие дополнительные модули этому приложению не нужны.
+PySide6-Essentials==6.12.1

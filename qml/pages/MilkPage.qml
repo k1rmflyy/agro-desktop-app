@@ -53,6 +53,8 @@ Rectangle {
         }
 
         function onErrorOccurred(message) {
+            if (!page.visible)
+                return
             errorDialog.text = message
             errorDialog.open()
         }
@@ -184,7 +186,7 @@ Rectangle {
             let form = {
                 animal_id: animalBox.currentValue,
                 record_date: addDateField.text,
-                liters: Number(addLitersField.text)
+                liters: addLitersField.text
             }
 
             let result = farm.addMilk(form)
@@ -228,7 +230,7 @@ Rectangle {
             let form = {
                 animal_id: animalBox.currentValue,
                 record_date: editDateField.text,
-                liters: Number(editLitersField.text)
+                liters: editLitersField.text
             }
 
             let result = farm.updateMilk(page.selectedRecord.id, form)
