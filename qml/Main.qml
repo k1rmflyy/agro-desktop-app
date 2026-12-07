@@ -79,10 +79,10 @@ ApplicationWindow {
             Layout.fillHeight: true
             currentIndex: window.currentPage
 
-            AnimalsPage {}
-            VeterinaryPage {}
-            MilkPage {}
-            AnalyticsPage {}
+            AnimalsPage { objectName: "animalsPage" }
+            VeterinaryPage { objectName: "veterinaryPage" }
+            MilkPage { objectName: "milkPage" }
+            AnalyticsPage { objectName: "analyticsPage" }
         }
     }
 }
